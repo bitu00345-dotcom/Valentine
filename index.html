@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Proposal 💖</title>
+
+<style>
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ffe6f0, #fff);
+        padding: 15px;
+    }
+
+    .container {
+        text-align: center;
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 380px;
+    }
+
+    .meme img {
+        width: 100%;
+        max-width: 220px;
+        border-radius: 15px;
+        margin-bottom: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+        color: #ff4d6d;
+        font-size: clamp(20px, 5vw, 26px);
+        margin-bottom: 18px;
+    }
+
+    .buttons {
+        position: relative;
+        height: 70px;
+        margin-top: 10px;
+    }
+
+    button {
+        padding: 12px 24px;
+        font-size: 16px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+    }
+
+    #yes {
+        background-color: #ff4d6d;
+        color: white;
+    }
+
+    #no {
+        background-color: #ddd;
+        color: #333;
+        position: absolute;
+        right: 0;
+    }
+
+    .popup {
+        position: fixed;
+        left: 50%;
+        bottom: 15px;
+        transform: translateX(-50%);
+        background: white;
+        padding: 14px;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        display: none;
+        z-index: 3;
+        text-align: center;
+        width: 90%;
+        max-width: 260px;
+    }
+
+    .popup img {
+        width: 100%;
+        border-radius: 12px;
+    }
+
+    .popup p {
+        margin-top: 8px;
+        font-weight: 600;
+        color: #ff4d6d;
+        font-size: 15px;
+    }
+
+    .heart {
+        position: fixed;
+        top: -10px;
+        font-size: 18px;
+        animation: fall linear forwards;
+        z-index: 1;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <div class="meme">
+        <img src="https://i.imgur.com/9bK0z9K.png" alt="cute meme">
+    </div>
+
+    <h1>Pragatii, will you be my Valentine? 💘</h1>
+
+    <div class="buttons">
+        <button id="yes" onclick="cuteYes()">Yes 💕</button>
+        <!-- NO moves on CLICK -->
+        <button id="no" onclick="moveNo(); savageNo();">No 😜</button>
+    </div>
+
+</div>
+
+<div class="popup" id="noPopup">
+    <img src="https://i.imgur.com/Z6KJYQk.jpeg" alt="savage meme">
+    <p>Soch lo… galti ho jaayegi 😏🔥</p>
+</div>
+
+<div class="popup" id="yesPopup">
+    <img src="https://i.imgur.com/1o1zEDM.jpeg" alt="cute meme">
+    <p>Hehehe… mujhe pata tha 😍💖</p>
+</div>
+
+<script>
+    function moveNo() {
+        const btn = document.getElementById("no");
+        const maxX = window.innerWidth - btn.offsetWidth - 20;
+        const maxY = window.innerHeight - btn.offsetHeight - 20;
+
+        btn.style.left = Math.random() * maxX + "px";
+        btn.style.top = Math.random() * maxY + "px";
+    }
+
+    function savageNo() {
+        const box = document.getElementById("noPopup");
+        box.style.display = "block";
+        setTimeout(() => box.style.display = "none", 2000);
+    }
+
+    function cuteYes() {
+        const box = document.getElementById("yesPopup");
+        box.style.display = "block";
+
+        setTimeout(() => {
+            document.body.innerHTML = `
+                <div style="
+                    display:flex;
+                    justify-content:center;
+                    align-items:center;
+                    height:100vh;
+                    flex-direction:column;
+                    text-align:center;
+                    font-family:Poppins, sans-serif;
+                    background:#ffe6f0;
+                    padding:20px;">
+                    <h1 style="color:#ff4d6d;">Yayyy Pragatii!! 💖🥰</h1>
+                    <p style="font-size:18px;">Best Valentine ever 💕</p>
+                </div>
+            `;
+        }, 1800);
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+
+    setInterval(createHeart, 350);
+</script>
+
+</body>
+</html>
